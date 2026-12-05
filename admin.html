@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Statistiques — Yasmine Boumaiza</title>
+<link rel="icon" type="image/png" href="img/favicon-32.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f2ee;--card:#fff;--ink:#121214;--muted:#6b6b70;--line:#e7e5df;--accent:#5a64f0;--accent-2:#aab0ff;--good:#16a34a;--bad:#dc2626;--r:16px}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.hide{display:none!important}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lcard{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 30px;box-shadow:0 30px 80px -40px rgba(0,0,0,.25)}
+.lcard .av{width:56px;height:56px;border-radius:50%;display:block;margin-bottom:18px}
+.lcard h1{font-size:22px;letter-spacing:-.02em}
+.lcard p{color:var(--muted);margin:6px 0 22px;line-height:1.5}
+.lcard label{display:block;font-weight:600;font-size:12.5px;margin:14px 0 6px}
+.lcard input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#faf9f6;outline:none}
+.lcard input:focus{border-color:var(--accent);background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}
+.btn.full{width:100%;margin-top:22px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--bad);font-size:13px;margin-top:12px;min-height:18px}
+.note{margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.5}
+/* layout */
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:22px 16px;border-right:1px solid var(--line);background:#faf9f6;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;margin:0 6px 26px}
+.brand img{width:34px;height:34px;border-radius:50%}
+.brand b{display:block;font-size:14px}.brand small{color:var(--muted);font-size:11.5px}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--muted);font-weight:600;margin-bottom:2px}
+nav a:hover{background:#efeee9;color:var(--ink)}
+nav a.on{background:var(--ink);color:#fff}
+nav a i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.6}
+aside .foot{margin-top:auto;font-size:12px;color:var(--muted)}
+aside .foot .who{word-break:break-all;margin-bottom:10px}
+main{padding:28px 32px 60px;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.top h2{font-size:26px;letter-spacing:-.03em}
+.top .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{padding:7px 13px;border-radius:999px;font-weight:600;font-size:12.5px;color:var(--muted)}
+.seg button.on{background:var(--ink);color:#fff}
+.sbtn{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:12.5px}
+.banner{background:#fff6e0;border:1px solid #f2dc9c;color:#7a5a00;padding:11px 14px;border-radius:12px;margin-bottom:18px;font-size:13px;line-height:1.5}
+.banner code{background:#fbeec4;padding:1px 6px;border-radius:6px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px}
+.kpi .d{font-size:11.5px;font-weight:600}
+.up{color:var(--good)}.dn{color:var(--bad)}.eq{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.card h3{font-size:14px;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3 span{font-size:11.5px;color:var(--muted);font-weight:500}
+.card .hint{font-size:12px;color:var(--muted);margin-bottom:12px}
+.wide{margin-bottom:14px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:6px 0 4px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg text{font-family:inherit}
+.bars .row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0 9px;border-bottom:1px solid #f1efea;font-size:13px;position:relative}
+.bars .row:last-child{border-bottom:0}
+.bars .row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars .row .c{font-weight:700;font-variant-numeric:tabular-nums}
+.bars .row .c small{color:var(--muted);font-weight:500;margin-left:6px}
+.bars .row .bar{position:absolute;left:0;bottom:2px;height:3px;border-radius:3px;background:var(--accent);opacity:.85}
+.empty{color:var(--muted);font-size:13px;padding:18px 0;text-align:center}
+.donut{display:flex;gap:18px;align-items:center}
+.donut ul{list-style:none;padding:0;flex:1;font-size:13px}
+.donut li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1efea}
+.donut li b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.cols{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:10px}
+.cols div{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.cols div:hover{background:var(--ink)}
+.cols div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:11px;padding:3px 7px;border-radius:6px;white-space:nowrap;margin-bottom:4px;z-index:2}
+.axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px}
+/* log */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid #f1efea;vertical-align:top}
+tr.s{cursor:pointer}tr.s:hover td{background:#faf9f6}
+tr.det td{background:#faf9f6;padding:6px 10px 14px}
+.path{list-style:none;padding:0;font-size:12.5px}
+.path li{display:grid;grid-template-columns:62px 1fr auto;gap:10px;padding:5px 0;border-bottom:1px dashed #e7e5df}
+.path li .t{color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef0ff;color:#3b44c7;font-size:11px;font-weight:600}
+.tag.c{background:#fff1e6;color:#b45309}
+.tbl{overflow-x:auto}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:p 1.8s infinite}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.big{font-size:54px;font-weight:800;letter-spacing:-.04em}
+.more{margin-top:12px}
+section{scroll-margin-top:20px}
+.sec-t{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:30px 0 12px}
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr)}.grid.three{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+ #app{grid-template-columns:1fr}
+ aside{position:sticky;top:0;height:auto;z-index:5;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+ .brand{margin:0}.brand div{display:none}
+ nav{display:flex;gap:4px}nav a{padding:8px 11px;white-space:nowrap;margin:0}nav a i{display:none}
+ aside .foot{margin:0 0 0 auto}aside .foot .who{display:none}
+ main{padding:20px 14px 50px}
+ .grid,.grid.three{grid-template-columns:1fr}
+ .kpis{grid-template-columns:1fr 1fr}
+ .kpi .v{font-size:22px}
+ .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="login" class="hide">
+  <form class="lcard" id="lf">
+    <img class="av" src="img/logo-yasmine.png" alt="">
+    <h1>Espace statistiques</h1>
+    <p>Connectez-vous pour voir qui visite votre portfolio.</p>
+    <label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn full" type="submit" id="lb">Se connecter</button>
+    <div class="err" id="le"></div>
+    <div class="note">Une fois connectée sur un appareil, vos propres visites depuis cet appareil ne sont plus comptées.</div>
+  </form>
+</div>
+
+<div id="app" class="hide">
+  <aside>
+    <div class="brand"><img src="img/logo-yasmine.png" alt=""><div><b>Portfolio</b><small>Statistiques</small></div></div>
+    <nav id="nav">
+      <a href="#s-overview" class="on"><i></i>Vue d'ensemble</a>
+      <a href="#s-live"><i></i>Temps réel</a>
+      <a href="#s-audience"><i></i>Audience</a>
+      <a href="#s-sources"><i></i>Sources</a>
+      <a href="#s-pages"><i></i>Pages &amp; clics</a>
+      <a href="#s-log"><i></i>Journal des visites</a>
+    </nav>
+    <div class="foot"><div class="who" id="who"></div><button class="sbtn" id="out">Déconnexion</button></div>
+  </aside>
+  <main>
+    <div class="top">
+      <div><h2>Vue d'ensemble</h2><div class="sub" id="range"></div></div>
+      <div class="ctrl">
+        <div class="seg" id="per">
+          <button data-d="1">Aujourd'hui</button><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">90 jours</button>
+        </div>
+        <button class="sbtn" id="ref">Actualiser</button>
+        <button class="sbtn" id="csv">Export CSV</button>
+      </div>
+    </div>
+    <div class="banner hide" id="demo">Mode aperçu : ce sont des <b>données d'exemple</b>, pas de vraies visites. Renseignez <code>stats-config.js</code> pour voir votre vrai trafic.</div>
+    <div class="banner hide" id="fail"></div>
+
+    <section id="s-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="card wide">
+        <h3>Visiteurs et sessions <span id="cht-t"></span></h3>
+        <div class="legend"><span><b style="background:var(--accent)"></b>Visiteurs</span><span><b style="background:var(--ink)"></b>Sessions</span></div>
+        <div id="chart"></div>
+      </div>
+    </section>
+
+    <div class="sec-t" id="s-live">Temps réel</div>
+    <div class="grid">
+      <div class="card"><h3>En ce moment <span>5 dernières minutes</span></h3><div class="live" style="margin:14px 0 6px"><i></i><span class="big" id="liveN">0</span></div><div class="hint" id="liveT">visiteur actif</div><div class="bars" id="liveP"></div></div>
+      <div class="card"><h3>Dernières actions <span>en direct</span></h3><div class="bars" id="liveE"></div></div>
+    </div>
+
+    <div class="sec-t" id="s-audience">Audience</div>
+    <div class="grid">
+      <div class="card"><h3>Pays <span>sessions</span></h3><div class="bars" id="countries"></div></div>
+      <div class="card"><h3>Villes <span>sessions</span></h3><div class="bars" id="cities"></div></div>
+    </div>
+    <div class="grid three">
+      <div class="card"><h3>Appareils <span>sessions</span></h3><div id="devices"></div></div>
+      <div class="card"><h3>Systèmes <span>sessions</span></h3><div class="bars" id="os"></div></div>
+      <div class="card"><h3>Navigateurs <span>sessions</span></h3><div class="bars" id="browsers"></div></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Heure des visites <span>heure locale</span></h3><div class="cols" id="hours"></div><div class="axis"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div></div>
+      <div class="card"><h3>Jour de la semaine <span>sessions</span></h3><div class="cols" id="days"></div><div class="axis"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div></div>
+    </div>
+
+    <div class="sec-t" id="s-sources">Sources</div>
+    <div class="grid">
+      <div class="card"><h3>D'où viennent les visiteurs <span>sessions</span></h3><div class="hint">Lien direct, LinkedIn, Facebook, Google… Ajoutez <b>?ref=linkedin</b> à vos liens pour un suivi précis.</div><div class="bars" id="sources"></div></div>
+      <div class="card"><h3>Langue du navigateur <span>sessions</span></h3><div class="bars" id="langs"></div></div>
+    </div>
+
+    <div class="sec-t" id="s-pages">Pages &amp; clics</div>
+    <div class="grid">
+      <div class="card"><h3>Pages et projets vus <span>vues · temps moyen</span></h3><div class="bars" id="pages"></div></div>
+      <div class="card"><h3>Clics <span>nombre</span></h3><div class="bars" id="clicks"></div></div>
+    </div>
+    <div class="card wide"><h3>Détail des clics <span>élément cliqué</span></h3><div class="bars" id="clickd"></div></div>
+
+    <div class="sec-t" id="s-log">Journal des visites</div>
+    <div class="card wide">
+      <h3>Chaque visite <span>cliquez sur une ligne pour voir le parcours</span></h3>
+      <div class="tbl"><table><thead><tr><th>Date et heure</th><th>Lieu</th><th>Appareil</th><th class="hide-sm">Source</th><th>Pages</th><th>Durée</th><th>Clics</th></tr></thead><tbody id="log"></tbody></table></div>
+      <button class="sbtn more hide" id="more">Afficher plus</button>
+    </div>
+  </main>
+</div>
+
+<script src="stats-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const C=window.STATS_CONFIG||{};const DEMO=!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nf=new Intl.NumberFormat("fr-FR");
+let sb=null,DAYS=30,ROWS=[],PREV=[],logN=40,liveTimer=null;
+
+/* ---------- libellés ---------- */
+const PAGE={"#travaux":"Accueil · Travaux","#experience":"Expérience","#explorations":"Explorations","#contact":"Contact"};
+const pageName=(p,t)=>PAGE[p]||(p&&p.startsWith("#projet-")?(t&&!/^Yasmine Boumaiza/.test(t)?t.split(" — ")[0]:p.slice(8).replace(/-/g," ")):(p||"—"));
+const flag=cc=>cc&&cc.length===2?String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt())):"🌐";
+function source(r){
+ const s=(r.utm||r.ref||"").toLowerCase();
+ if(!s)return"Direct / inconnu";
+ if(/linkedin|lnkd/.test(s))return"LinkedIn";if(/facebook|fb\.|m\.me|messenger/.test(s))return"Facebook";
+ if(/instagram/.test(s))return"Instagram";if(/behance/.test(s))return"Behance";if(/google/.test(s))return"Google";
+ if(/bing|duckduckgo|yahoo|ecosia/.test(s))return"Autre moteur de recherche";if(/whatsapp|wa\.me/.test(s))return"WhatsApp";
+ if(/t\.co|twitter|x\.com/.test(s))return"X (Twitter)";if(/github/.test(s))return"GitHub";if(/mail|outlook/.test(s))return"E-mail";
+ return s;
+}
+const dur=s=>{s=Math.round(s||0);if(s<60)return s+" s";const m=Math.floor(s/60);return m<60?m+" min "+String(s%60).padStart(2,"0")+" s":Math.floor(m/60)+" h "+(m%60)+" min"};
+const dt=d=>d.toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+
+/* ---------- données d'exemple ---------- */
+function demoRows(days){
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];
+ const geo=[["Tunisia","TN",["Tunis","Sfax","Sousse","Ariana","Nabeul"],52],["France","FR",["Paris","Lyon","Marseille"],14],["Saudi Arabia","SA",["Riyadh","Jeddah"],8],["Canada","CA",["Montréal"],5],["Germany","DE",["Berlin"],4],["United States","US",["New York"],5],["United Arab Emirates","AE",["Dubai"],4],["Belgium","BE",["Bruxelles"],3]];
+ const wg=a=>{let t=a.reduce((s,x)=>s+x[3],0),r=rnd()*t;for(const x of a){if((r-=x[3])<0)return x}return a[0]};
+ const projs=["#projet-energy-fruits","#projet-association-nourane","#projet-point-de-recharge","#projet-gazelle","#projet-bd","#projet-tunis-calligraphie"];
+ const srcs=[["",""],["linkedin.com",""],["","linkedin"],["l.facebook.com",""],["instagram.com",""],["behance.net",""],["google.com",""],["","whatsapp"]];
+ const clicks=["Ouverture du CV · Consulter mon CV","Contact WhatsApp · +216 92 755 973","Contact e-mail · yasmineboumaiza92@gmail.com","LinkedIn · Lien LinkedIn","Behance · Lien Behance","Ouverture d'un projet · Energy Fruits","Ouverture d'un projet · Association Nourane","CV : changement de langue · EN","Filtre de projets · UI/UX","Navigation · Expérience"];
+ const out=[],now=Date.now();
+ for(let i=0;i<days*9;i++){
+  const ago=Math.pow(rnd(),1.15)*days*864e5,h=[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,8,1][Math.floor(rnd()*17)];
+  const d=new Date(now-ago);d.setHours(h,Math.floor(rnd()*60));if(+d>now)d.setTime(now-rnd()*36e5);
+  const g=wg(geo),dev=rnd()<.6?"Mobile":rnd()<.88?"Ordinateur":"Tablette",[ref,utm]=pick(srcs);
+  const base={vid:"v"+Math.floor(rnd()*days*7),sid:"s"+i,country:g[0],cc:g[1],city:pick(g[2]),device:dev,
+   os:dev==="Ordinateur"?pick(["Windows","Windows","macOS"]):pick(["Android","iOS","Android"]),browser:pick(["Chrome","Chrome","Safari","Navigateur d'app","Edge","Firefox"]),
+   lang:pick(["fr-FR","fr","ar-TN","en-US","fr-FR"]),screen:dev==="Mobile"?"390x844":"1920x1080",ref,utm};
+  let t=+d;const n=1+Math.floor(rnd()*rnd()*6);
+  for(let k=0;k<n;k++){
+   const path=k===0?"#travaux":pick([...projs,"#experience","#explorations"]),pid="p"+i+"_"+k,secs=Math.round(2+rnd()*rnd()*240);
+   out.push({...base,type:"pageview",pid,path,title:"",created_at:new Date(t).toISOString()});
+   if(rnd()<.55)out.push({...base,type:"click",pid,path,label:pick(clicks),created_at:new Date(t+secs*500).toISOString()});
+   out.push({...base,type:"leave",pid,path,duration:secs,scroll:Math.round(20+rnd()*80),created_at:new Date(t+secs*1000).toISOString()});
+   t+=secs*1000+2000;
+  }
+ }
+ return out.filter(r=>+new Date(r.created_at)<=now).sort((a,b)=>a.created_at<b.created_at?-1:1);
+}
+
+/* ---------- chargement ---------- */
+async function fetchSince(fromISO){
+ if(DEMO)return demoRows(180).filter(r=>r.created_at>=fromISO);
+ const all=[];for(let i=0;i<100000;i+=1000){
+  const {data,error}=await sb.from("events").select("*").gte("created_at",fromISO).order("created_at",{ascending:true}).range(i,i+999);
+  if(error)throw error;all.push(...data);if(data.length<1000)break}
+ return all;
+}
+function startOf(days){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(days-1));return d}
+async function load(){
+ $("#fail").classList.add("hide");
+ try{
+  const from=startOf(DAYS),prevFrom=new Date(+from-DAYS*864e5);
+  const rows=await fetchSince(prevFrom.toISOString());
+  ROWS=rows.filter(r=>new Date(r.created_at)>=from);PREV=rows.filter(r=>new Date(r.created_at)<from);
+  $("#range").textContent=from.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+" → aujourd'hui · comparé aux "+DAYS+" jour"+(DAYS>1?"s":"")+" précédent"+(DAYS>1?"s":"");
+  render();
+ }catch(e){console.error(e);const f=$("#fail");f.classList.remove("hide");f.innerHTML="Impossible de charger les statistiques : "+esc(e.message||e)+". Vérifiez que le script SQL a bien été exécuté dans Supabase."}
+}
+
+/* ---------- calculs ---------- */
+function sessions(rows){
+ const m=new Map();
+ for(const r of rows){let s=m.get(r.sid);if(!s){s={sid:r.sid,vid:r.vid,start:new Date(r.created_at),end:new Date(r.created_at),r,ev:[],pv:0,clk:0,time:0};m.set(r.sid,s)}
+  s.ev.push(r);const t=new Date(r.created_at);if(t<s.start)s.start=t;if(t>s.end)s.end=t;
+  if(r.type==="pageview")s.pv++;else if(r.type==="click")s.clk++;else if(r.type==="leave")s.time+=r.duration||0;
+  if(!s.r.country&&r.country)s.r=r}
+ return [...m.values()];
+}
+function stats(rows){
+ const S=sessions(rows),V=new Set(rows.map(r=>r.vid));
+ const pv=rows.filter(r=>r.type==="pageview").length,clk=rows.filter(r=>r.type==="click").length;
+ const time=S.reduce((a,s)=>a+s.time,0),eng=S.filter(s=>s.time>=10||s.pv>=2||s.clk>0).length;
+ return {S,visitors:V.size,sessions:S.length,pv,clk,avg:S.length?time/S.length:0,eng:S.length?eng/S.length*100:0};
+}
+const count=(arr,key,w)=>{const m=new Map();for(const x of arr){const k=key(x);if(k==null||k==="")continue;m.set(k,(m.get(k)||0)+(w?w(x):1))}return [...m].sort((a,b)=>b[1]-a[1])};
+
+/* ---------- rendu ---------- */
+function delta(a,b,inv){if(!b)return '<span class="eq">— pas de comparaison</span>';const p=Math.round((a-b)/b*100);const good=inv?p<0:p>0;
+ return p===0?'<span class="eq">= stable</span>':`<span class="${good?"up":"dn"}">${p>0?"▲":"▼"} ${Math.abs(p)} %</span> <span class="eq">vs période précédente</span>`}
+function bars(el,list,{fmt,max=8,sub}={}){
+ const top=list.slice(0,max),tot=list.reduce((a,x)=>a+x[1],0),mx=top[0]?top[0][1]:1;
+ el.innerHTML=top.length?top.map(([k,v,x])=>`<div class="row"><span class="n">${fmt?fmt(k,x):esc(k)}</span><span class="c">${nf.format(v)}<small>${sub?sub(k,v,x):Math.round(v/tot*100)+" %"}</small></span><span class="bar" style="width:${v/mx*100}%"></span></div>`).join(""):'<div class="empty">Pas encore de données</div>';
+}
+function donut(el,list){
+ const cols=["#5a64f0","#121214","#aab0ff","#c9c6bd"],tot=list.reduce((a,x)=>a+x[1],0);
+ if(!tot){el.innerHTML='<div class="empty">Pas encore de données</div>';return}
+ let a=-Math.PI/2,paths="";
+ list.forEach(([k,v],i)=>{const b=a+v/tot*Math.PI*2,lg=b-a>Math.PI?1:0,R=54,r=34,
+  p=(rr,t)=>[60+rr*Math.cos(t),60+rr*Math.sin(t)];
+  if(v===tot){paths+=`<circle cx="60" cy="60" r="44" fill="none" stroke="${cols[i]}" stroke-width="20"/>`}
+  else{const [x1,y1]=p(R,a),[x2,y2]=p(R,b),[x3,y3]=p(r,b),[x4,y4]=p(r,a);
+  paths+=`<path d="M${x1} ${y1}A${R} ${R} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${lg} 0 ${x4} ${y4}Z" fill="${cols[i%4]}"/>`}a=b});
+ el.innerHTML=`<div class="donut"><svg width="120" height="120" viewBox="0 0 120 120">${paths}<text x="60" y="65" text-anchor="middle" font-size="16" font-weight="800">${nf.format(tot)}</text></svg><ul>${list.map(([k,v],i)=>`<li><span><b style="background:${cols[i%4]}"></b>${esc(k)}</span><span>${Math.round(v/tot*100)} %</span></li>`).join("")}</ul></div>`;
+}
+function lineChart(el,S){
+ const days=Math.max(DAYS,1),from=startOf(days),W=900,H=220,pl=34,pr=10,pt=12,pb=26;
+ const vis=Array.from({length:days},()=>new Set()),ses=Array(days).fill(0);
+ for(const s of S){const i=Math.floor((+new Date(s.start).setHours(0,0,0,0)-+from)/864e5);if(i>=0&&i<days){ses[i]++;vis[i].add(s.vid)}}
+ let byH=null;if(days===1){byH={v:Array.from({length:24},()=>new Set()),s:Array(24).fill(0)};for(const s of S){const h=s.start.getHours();byH.s[h]++;byH.v[h].add(s.vid)}}
+ const A=byH?byH.v.map(x=>x.size):vis.map(x=>x.size),B=byH?byH.s:ses,n=A.length,mx=Math.max(4,...B);
+ const X=i=>pl+(n===1?0:i/(n-1))*(W-pl-pr),Y=v=>pt+(1-v/mx)*(H-pt-pb);
+ const line=a=>a.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("");
+ let g="";for(let k=0;k<=4;k++){const v=Math.round(mx*k/4),y=Y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#eeece6"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#8a8a90">${v}</text>`}
+ const lab=[];const step=Math.max(1,Math.ceil(n/7));for(let i=0;i<n;i+=step)lab.push(`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#8a8a90">${byH?i+" h":new Date(+from+i*864e5).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</text>`);
+ const dots=A.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="9" fill="transparent"><title>${byH?i+" h":new Date(+from+i*864e5).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})} — ${v} visiteur(s), ${B[i]} session(s)</title></circle>`).join("");
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none" style="height:240px">${g}<path d="${line(A)}L${X(n-1)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="rgba(90,100,240,.12)"/><path d="${line(B)}" fill="none" stroke="#121214" stroke-width="1.6" stroke-dasharray="4 4"/><path d="${line(A)}" fill="none" stroke="#5a64f0" stroke-width="2.4" stroke-linejoin="round"/>${lab.join("")}${dots}</svg>`;
+ $("#cht-t").textContent=byH?"par heure":"par jour";
+}
+function cols(el,arr,labels){const mx=Math.max(1,...arr);el.innerHTML=arr.map((v,i)=>`<div style="height:${Math.max(2,v/mx*100)}%" data-t="${labels[i]} : ${v}"></div>`).join("")}
+
+function render(){
+ const a=stats(ROWS),b=stats(PREV),S=a.S;
+ $("#kpis").innerHTML=[["Visiteurs",nf.format(a.visitors),delta(a.visitors,b.visitors)],["Sessions",nf.format(a.sessions),delta(a.sessions,b.sessions)],["Pages vues",nf.format(a.pv),delta(a.pv,b.pv)],
+  ["Temps moyen / visite",dur(a.avg),delta(a.avg,b.avg)],["Taux d'engagement",Math.round(a.eng)+" %",delta(a.eng,b.eng)],["Clics",nf.format(a.clk),delta(a.clk,b.clk)]]
+  .map(([l,v,d])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+ lineChart($("#chart"),S);
+ bars($("#countries"),count(S,s=>s.r.country?s.r.country:"Inconnu").map(([k,v])=>[k,v,S.find(s=>s.r.country===k)?.r.cc]),{fmt:(k,cc)=>flag(cc)+" "+esc(k)});
+ bars($("#cities"),count(S,s=>s.r.city?s.r.city+(s.r.cc?" ("+s.r.cc+")":""):null));
+ donut($("#devices"),count(S,s=>s.r.device||"Inconnu"));
+ bars($("#os"),count(S,s=>s.r.os),{max:6});bars($("#browsers"),count(S,s=>s.r.browser),{max:6});
+ const H=Array(24).fill(0),D=Array(7).fill(0);for(const s of S){H[s.start.getHours()]++;D[(s.start.getDay()+6)%7]++}
+ cols($("#hours"),H,H.map((_,i)=>i+" h"));cols($("#days"),D,["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]);
+ bars($("#sources"),count(S,s=>source(s.r)));
+ bars($("#langs"),count(S,s=>(s.r.lang||"").slice(0,2).toUpperCase()||null).map(([k,v])=>[({FR:"Français",AR:"Arabe",EN:"Anglais",DE:"Allemand",IT:"Italien",ES:"Espagnol"})[k]||k,v]),{max:6});
+ // pages
+ const pv=ROWS.filter(r=>r.type==="pageview"),lv=ROWS.filter(r=>r.type==="leave");
+ const titles={};for(const r of pv)if(r.title)titles[r.path]=r.title;
+ const tm={};for(const r of lv){(tm[r.path]=tm[r.path]||[]).push(r.duration||0)}
+ bars($("#pages"),count(pv,r=>r.path),{max:10,fmt:k=>esc(pageName(k,titles[k])),sub:k=>{const t=tm[k];return t&&t.length?dur(t.reduce((a,x)=>a+x,0)/t.length):"—"}});
+ const ck=ROWS.filter(r=>r.type==="click");
+ bars($("#clicks"),count(ck,r=>(r.label||"Clic").split(" · ")[0]),{max:12});
+ bars($("#clickd"),count(ck,r=>r.label||"Clic"),{max:15});
+ logN=40;renderLog();renderLive();
+}
+function renderLog(){
+ const S=sessions(ROWS).sort((x,y)=>y.start-x.start);
+ $("#log").innerHTML=S.length?S.slice(0,logN).map((s,i)=>`<tr class="s" data-i="${i}"><td>${dt(s.start)}</td><td>${flag(s.r.cc)} ${esc([s.r.city,s.r.country].filter(Boolean).join(", ")||"Inconnu")}</td><td>${esc(s.r.device||"—")}<br><small style="color:var(--muted)">${esc([s.r.os,s.r.browser].filter(Boolean).join(" · "))}</small></td><td class="hide-sm">${esc(source(s.r))}</td><td>${s.pv}</td><td>${dur(s.time)}</td><td>${s.clk}</td></tr>`).join(""):'<tr><td colspan="7"><div class="empty">Pas encore de visite sur cette période</div></td></tr>';
+ $("#more").classList.toggle("hide",S.length<=logN);
+ $("#log").onclick=e=>{const tr=e.target.closest("tr.s");if(!tr)return;const nx=tr.nextElementSibling;if(nx&&nx.classList.contains("det")){nx.remove();return}
+  const s=S[+tr.dataset.i],t0=s.start,titles={};s.ev.forEach(r=>{if(r.title)titles[r.path]=r.title});
+  const li=s.ev.filter(r=>r.type!=="leave").map(r=>{const sec=Math.round((new Date(r.created_at)-t0)/1000),lv=s.ev.find(x=>x.type==="leave"&&x.pid===r.pid);
+   return `<li><span class="t">+${dur(sec)}</span><span>${r.type==="pageview"?`<span class="tag">Page</span> ${esc(pageName(r.path,titles[r.path]))}`:`<span class="tag c">Clic</span> ${esc(r.label||"")}`}</span><span class="t">${r.type==="pageview"&&lv?dur(lv.duration)+(lv.scroll!=null?" · "+lv.scroll+" % lu":""):""}</span></li>`}).join("");
+  tr.insertAdjacentHTML("afterend",`<tr class="det"><td colspan="7"><ul class="path">${li}</ul><div style="margin-top:8px;font-size:12px;color:var(--muted)">Écran ${esc(s.r.screen||"—")} · langue ${esc(s.r.lang||"—")} · visiteur ${new Set(ROWS.filter(r=>r.vid===s.vid).map(r=>r.sid)).size>1?"déjà venu":"nouveau"}</div></td></tr>`)};
+}
+async function renderLive(){
+ let rows=ROWS;
+ if(!DEMO){try{const {data}=await sb.from("events").select("*").gte("created_at",new Date(Date.now()-30*60e3).toISOString()).order("created_at",{ascending:false}).limit(200);rows=(data||[]).reverse()}catch(e){}}
+ const since=Date.now()-5*60e3,act=sessions(rows.filter(r=>+new Date(r.created_at)>=since));
+ $("#liveN").textContent=act.length;$("#liveT").textContent=act.length>1?"visiteurs actifs":"visiteur actif";
+ bars($("#liveP"),act.map(s=>{const p=s.ev.filter(r=>r.type==="pageview").pop();return[`${flag(s.r.cc)} ${s.r.city||s.r.country||"Inconnu"} · ${s.r.device||""} → ${pageName(p?.path,p?.title)}`,1]}),{sub:()=>""});
+ const last=rows.filter(r=>r.type!=="leave").slice(-8).reverse();
+ $("#liveE").innerHTML=last.length?last.map(r=>`<div class="row"><span class="n">${flag(r.cc)} ${r.type==="click"?esc(r.label):"a ouvert "+esc(pageName(r.path,r.title))}</span><span class="c"><small>${dt(new Date(r.created_at))}</small></span></div>`).join(""):'<div class="empty">Aucune activité récente</div>';
+}
+
+/* ---------- interactions ---------- */
+$("#per").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#per button").forEach(x=>x.classList.toggle("on",x===b));DAYS=+b.dataset.d;load()};
+$("#ref").onclick=load;
+$("#more").onclick=()=>{logN+=40;renderLog()};
+$("#csv").onclick=()=>{const k=["created_at","type","path","title","label","href","country","city","device","os","browser","lang","screen","ref","utm","duration","scroll","sid","vid"];
+ const csv=[k.join(";")].concat(ROWS.map(r=>k.map(x=>'"'+String(r[x]??"").replace(/"/g,'""')+'"').join(";"))).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="statistiques-portfolio-"+new Date().toISOString().slice(0,10)+".csv";a.click()};
+const secs=["s-overview","s-live","s-audience","s-sources","s-pages","s-log"];
+addEventListener("scroll",()=>{let cur=secs[0];for(const id of secs){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<140)cur=id}$$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
+
+/* ---------- connexion ---------- */
+function showApp(email){$("#login").classList.add("hide");$("#app").classList.remove("hide");$("#who").textContent=email;try{localStorage.setItem("yb_admin","1")}catch(e){}
+ load();clearInterval(liveTimer);liveTimer=setInterval(()=>{if(document.visibilityState==="visible")renderLive()},30000)}
+function showLogin(msg){$("#app").classList.add("hide");$("#login").classList.remove("hide");$("#le").textContent=msg||""}
+(async()=>{
+ if(DEMO){$("#demo").classList.remove("hide");showApp("Mode aperçu");$("#out").classList.add("hide");return}
+ sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
+ const {data:{session}}=await sb.auth.getSession();
+ if(session&&session.user.email===C.ADMIN_EMAIL)showApp(session.user.email);else{if(session)await sb.auth.signOut();showLogin()}
+ $("#lf").onsubmit=async e=>{e.preventDefault();$("#lb").disabled=true;$("#le").textContent="";
+  const {data,error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});
+  $("#lb").disabled=false;
+  if(error)return showLogin(error.message==="Invalid login credentials"?"E-mail ou mot de passe incorrect.":error.message);
+  if(data.user.email!==C.ADMIN_EMAIL){await sb.auth.signOut();return showLogin("Ce compte n'a pas accès aux statistiques.")}
+  showApp(data.user.email)};
+ $("#out").onclick=async()=>{await sb.auth.signOut();clearInterval(liveTimer);showLogin("Vous êtes déconnectée.")};
+})();
+</script>
+</body>
+</html>
