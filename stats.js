@@ -6,7 +6,7 @@
   try { if (localStorage.getItem("yb_admin") === "1") return; } catch (e) {}   // vos propres visites ne comptent pas
   if (/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|linkedinbot|whatsapp/i.test(navigator.userAgent)) return;
 
-  const API = C.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/events";
+  const API = C.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/stats_events";
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} };
 

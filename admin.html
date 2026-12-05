@@ -269,7 +269,7 @@ function demoRows(days){
 async function fetchSince(fromISO){
  if(DEMO)return demoRows(180).filter(r=>r.created_at>=fromISO);
  const all=[];for(let i=0;i<100000;i+=1000){
-  const {data,error}=await sb.from("events").select("*").gte("created_at",fromISO).order("created_at",{ascending:true}).range(i,i+999);
+  const {data,error}=await sb.from("stats_events").select("*").gte("created_at",fromISO).order("created_at",{ascending:true}).range(i,i+999);
   if(error)throw error;all.push(...data);if(data.length<1000)break}
  return all;
 }
@@ -372,7 +372,7 @@ function renderLog(){
 }
 async function renderLive(){
  let rows=ROWS;
- if(!DEMO){try{const {data}=await sb.from("events").select("*").gte("created_at",new Date(Date.now()-30*60e3).toISOString()).order("created_at",{ascending:false}).limit(200);rows=(data||[]).reverse()}catch(e){}}
+ if(!DEMO){try{const {data}=await sb.from("stats_events").select("*").gte("created_at",new Date(Date.now()-30*60e3).toISOString()).order("created_at",{ascending:false}).limit(200);rows=(data||[]).reverse()}catch(e){}}
  const since=Date.now()-5*60e3,act=sessions(rows.filter(r=>+new Date(r.created_at)>=since));
  $("#liveN").textContent=act.length;$("#liveT").textContent=act.length>1?"visiteurs actifs":"visiteur actif";
  bars($("#liveP"),act.map(s=>{const p=s.ev.filter(r=>r.type==="pageview").pop();return[`${flag(s.r.cc)} ${s.r.city||s.r.country||"Inconnu"} · ${s.r.device||""} → ${pageName(p?.path,p?.title)}`,1]}),{sub:()=>""});

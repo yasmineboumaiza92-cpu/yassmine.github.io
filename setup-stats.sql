@@ -1,5 +1,5 @@
 -- À coller dans Supabase → SQL Editor → New query → Run (une seule fois)
-create table if not exists public.events (
+create table if not exists public.stats_events (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
   vid text, sid text, pid text,
@@ -10,28 +10,28 @@ create table if not exists public.events (
   device text, os text, browser text, lang text, screen text,
   duration int, scroll int
 );
-create index if not exists events_created_at_idx on public.events (created_at desc);
+create index if not exists stats_events_created_at_idx on public.stats_events (created_at desc);
 
-alter table public.events enable row level security;
+alter table public.stats_events enable row level security;
 
 -- Les visiteurs peuvent seulement AJOUTER une ligne (jamais lire, modifier ni supprimer)
-drop policy if exists "visiteurs ajoutent" on public.events;
-create policy "visiteurs ajoutent" on public.events
+drop policy if exists "visiteurs ajoutent" on public.stats_events;
+create policy "visiteurs ajoutent" on public.stats_events
   for insert to anon
   with check (char_length(coalesce(label,'')) <= 300 and char_length(coalesce(title,'')) <= 300
               and char_length(coalesce(href,'')) <= 300 and char_length(coalesce(path,'')) <= 200);
 
 -- Seule l'administratrice (votre e-mail) peut lire les statistiques
-drop policy if exists "admin lit" on public.events;
-create policy "admin lit" on public.events
+drop policy if exists "admin lit" on public.stats_events;
+create policy "admin lit" on public.stats_events
   for select to authenticated
   using ((auth.jwt() ->> 'email') = 'yasmineboumaiza92@gmail.com');
 
 -- (Optionnel) l'administratrice peut supprimer des lignes
-drop policy if exists "admin supprime" on public.events;
-create policy "admin supprime" on public.events
+drop policy if exists "admin supprime" on public.stats_events;
+create policy "admin supprime" on public.stats_events
   for delete to authenticated
   using ((auth.jwt() ->> 'email') = 'yasmineboumaiza92@gmail.com');
 
-grant insert on public.events to anon;
-grant select, delete on public.events to authenticated;
+grant insert on public.stats_events to anon;
+grant select, delete on public.stats_events to authenticated;
