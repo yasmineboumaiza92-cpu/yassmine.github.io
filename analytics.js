@@ -2,7 +2,7 @@
    1) Collez votre ID Google Analytics (format G-XXXXXXXXXX) dans GA_ID
    2) Collez votre ID Microsoft Clarity (10 caractères) dans CLARITY_ID
    Tant qu'un ID est vide, rien n'est chargé pour ce service. */
-const GA_ID = "";
+const GA_ID = "G-4N1ES6M2P3";
 const CLARITY_ID = "";
 
 (function () {
