@@ -30,7 +30,8 @@ header.top{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.4) blur(1
 header.top.scrolled{border-bottom-color:var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
-.brand .mark{flex:none;min-width:36px;width:36px;height:36px;border-radius:11px;background:var(--accent);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.brand .mark{flex:none;min-width:36px;width:36px;height:36px;border-radius:50%;background:var(--accent);display:grid;place-items:center;overflow:hidden;transition:transform .5s var(--ease)}
+.brand .mark img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .brand{min-width:0}.brand .mark .by{white-space:nowrap;font-weight:800;font-size:14.5px;letter-spacing:-.04em;color:#fff;line-height:1}
 .brand:hover .mark{transform:rotate(-12deg) scale(1.05)}
 .brand small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:-2px}
