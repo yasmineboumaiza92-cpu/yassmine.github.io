@@ -21,7 +21,7 @@ const I18N={
  toolsK:"Tools",skDig:"Digital design",cvFull:"View my full resume",nfP:"This page got lost between two layers.",nfB:"Back to projects",
  ctH:"Let's create something <em class=\"it\">memorable.</em>",copy:"Copy",fName:"Your name",fMail:"Your email",fType:"Project type",fMsg:"Your message",fSend:"Send my message",
  sH:"Your message is ready to go.",sP:"Gmail opens with the message already written and addressed to Yasmine: just press “Send”. Nothing opened? Use the button below.",
- sOpen:"Send via Gmail ↗",sWa:"Send via WhatsApp ↗",sCopy:"Copy message",sEdit:"Edit",fMade:"Designed and built in Tunis",fTop:"Back to top ↑",cvPdf:"Open PDF ↗"
+ sOpen:"Send via Gmail ↗",sWa:"Send via WhatsApp ↗",sCopy:"Copy message",sEdit:"Edit",fMade:"Designed and built in Tunis",fTop:"Back to top ↑",cvPdf:"Download PDF"
 };
 const I18N_PH={phName:"Full name",phMail:"you@example.com",phMsg:"Tell me about your project, timeline and ideas…"};
 
@@ -1354,7 +1354,7 @@ $("#reset").onclick=()=>{$("#sent").classList.remove("on");$("#cf").style.displa
 // CV
 function openViewer(title,sub,imgs,pdf,ar){closeLB();$("#cvTitle").textContent=title;$("#cvSub").textContent=sub;
  $("#cvBody").innerHTML=imgs.map((u,i)=>`<img src="${u}" alt="${esc(title)} — ${i+1}" loading="${i<2?"eager":"lazy"}" decoding="async"${ar?` style="aspect-ratio:${ar}"`:""}>`).join("");$("#cvBody").scrollTop=0;
- $("#cvLang").classList.remove("show");$("#cvPdf").href=pdf;$("#cvZoom").textContent="＋ Zoom";$("#cvBody").classList.remove("zoom");$("#cvv").classList.add("on");document.body.style.overflow="hidden";cur.classList.remove("on")}
+ $("#cvLang").classList.remove("show");$("#cvPdf").href=pdf;{const q=String(pdf).split("?")[0],n=q.split("/").pop();$("#cvPdf").download=q==="cv.pdf"?"CV_Yasmine_Boumaiza_FR.pdf":q==="cv-en.pdf"?"CV_Yasmine_Boumaiza_EN.pdf":n}$("#cvZoom").innerHTML='＋<span class="zt"> Zoom</span>';$("#cvBody").classList.remove("zoom");$("#cvv").classList.add("on");document.body.style.overflow="hidden";cur.classList.remove("on")}
 function openCV(l){l=l==="en"?"en":"fr";cvLang=l;const W=595.276,H=841.89,LI="https://www.linkedin.com/in/yasmine-boumaiza-65b783282/",BE="https://www.behance.net/yasmineboumaiza",R={fr:[[48,80,103.3,91.2,LI,"LinkedIn"],[110.9,80,167.8,91.2,BE,"Behance"],[175.4,80,209.5,91.2,"#travaux","Portfolio"]],en:[[48,80,112.1,91.2,LI,"LinkedIn"],[119.7,80,185.3,91.2,BE,"Behance"],[192.9,80,227,91.2,"#travaux","Portfolio"]]}[l];
  const img=l==="fr"?"img/cv-1.jpg?v=4":"img/cv-en-1.jpg?v=4",pdf=l==="fr"?"cv.pdf?v=4":"cv-en.pdf?v=4";
  openViewer("CV — Yasmine Boumaiza",l==="fr"?"Graphic Designer | UI/UX Designer · FR":"Graphic Designer | UI/UX Designer · EN",[img],pdf);
@@ -1366,7 +1366,7 @@ function openDoc(slug){const d=DOCS[slug];openViewer(tr(d.fr,d.en),d.sub||`${d.n
 function closeCV(){if(!$("#cvv").classList.contains("on"))return;$("#cvv").classList.remove("on");$("#cvLang").classList.remove("show");$("#cvBody").classList.remove("zoom");document.body.style.overflow=""}
 $("#openCV").onclick=()=>openCV("fr");$$("[data-cv]").forEach(b=>b.onclick=()=>openCV("fr"));$("#cvLang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)openCV(b.dataset.l)});$("#cvClose").onclick=closeCV;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-doc]");if(b){e.preventDefault();openDoc(b.dataset.doc)}});
-function cvZoom(){const b=$("#cvBody");b.classList.toggle("zoom");$("#cvZoom").textContent=b.classList.contains("zoom")?tr("－ Réduire","－ Zoom out"):"＋ Zoom"}
+function cvZoom(){const b=$("#cvBody");b.classList.toggle("zoom");$("#cvZoom").innerHTML=b.classList.contains("zoom")?"－<span class=\"zt\"> "+tr("Réduire","Zoom out")+"</span>":"＋<span class=\"zt\"> Zoom</span>"}
 $("#cvZoom").onclick=cvZoom;$("#cvBody").addEventListener("click",e=>{if(e.target.tagName==="IMG"&&!$("#cvBody").classList.contains("scrolling"))cvZoom()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeCV()});
 
