@@ -1095,7 +1095,7 @@ a.job:hover .go{background:var(--accent);border-color:var(--accent);color:#fff;t
 .nr-hero{aspect-ratio:16/8.6}
 .cvv-body{flex-direction:column;align-items:center;justify-content:flex-start;gap:18px}
 .cvv-body img{width:min(900px,100%);aspect-ratio:993/1404;flex:none}
-.cvv-body img[src$="cv-1.jpg"]{aspect-ratio:auto}
+.cvv-body img[src*="cv-1.jpg"],.cvv-body img[src*="cv-en-1.jpg"],.cvv-body .cvpage img{aspect-ratio:auto}
 .cvv-body.zoom{align-items:flex-start}
 @media (max-width:640px){.laptop{width:92%;top:14%}.nr-hero{aspect-ratio:4/3.4}}
 /* ================= Design & Droit ================= */
