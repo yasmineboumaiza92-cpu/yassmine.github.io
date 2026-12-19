@@ -916,7 +916,7 @@ function renderTN(p){
   </div></div>
   <div class="ve-block reveal"><h3><span>${tr("Logotype","Logotype")}</span>${tr("Sur fond clair & foncé","On light & dark")}</h3><div>
    <div class="logos2 tnl">
-    <div class="logo-tile plain main zoomable" data-z="${TN_IMG}logo.png|${tr("Version principale","Main version")}"><img src="${TN_IMG}logo.png" alt="Logo"><b>تونس عاصمة للسياحة العربية</b><small>Tunis, Arab Tourism Capital</small><span class="tag">${tr("Version principale","Main version")}</span></div>
+    <div class="logo-tile plain main zoomable lockup" data-z="${TN_IMG}logo-lockup-4k.png|${tr("Version principale","Main version")}"><img src="${TN_IMG}logo-lockup.png" alt="تونس عاصمة للسياحة العربية — Tunis, Arab Tourism Capital"><span class="tag">${tr("Version principale","Main version")}</span></div>
     <div class="logo-tile plain neg" style="--nb:#001489"><img src="${TN_IMG}logo.png" alt="Logo"><b>تونس عاصمة للسياحة العربية</b><small>Tunis, Arab Tourism Capital</small><span class="tag">${tr("Version négative · fond Bleu Reflex","Reversed version · Reflex Blue")}</span></div>
    </div>
   </div></div>
@@ -1354,7 +1354,7 @@ $("#reset").onclick=()=>{$("#sent").classList.remove("on");$("#cf").style.displa
 // CV
 function openViewer(title,sub,imgs,pdf,ar){closeLB();$("#cvTitle").textContent=title;$("#cvSub").textContent=sub;
  $("#cvBody").innerHTML=imgs.map((u,i)=>`<img src="${u}" alt="${esc(title)} — ${i+1}" loading="${i<2?"eager":"lazy"}" decoding="async"${ar?` style="aspect-ratio:${ar}"`:""}>`).join("");$("#cvBody").scrollTop=0;
- $("#cvLang").classList.remove("show");$("#cvPdf").href=pdf;{const q=String(pdf).split("?")[0],n=q.split("/").pop();$("#cvPdf").download=q==="cv.pdf"?"CV_Yasmine_Boumaiza_FR.pdf":q==="cv-en.pdf"?"CV_Yasmine_Boumaiza_EN.pdf":n}$("#cvZoom").innerHTML='＋<span class="zt"> Zoom</span>';$("#cvBody").classList.remove("zoom");$("#cvv").classList.add("on");document.body.style.overflow="hidden";cur.classList.remove("on")}
+ $("#cvLang").classList.remove("show");$("#cvPdf").href=pdf;$("#cvPdf").style.display=/^cv(-en)?\.pdf/.test(String(pdf))?"":"none";{const q=String(pdf).split("?")[0],n=q.split("/").pop();$("#cvPdf").download=q==="cv.pdf"?"CV_Yasmine_Boumaiza_FR.pdf":q==="cv-en.pdf"?"CV_Yasmine_Boumaiza_EN.pdf":n}$("#cvZoom").innerHTML='＋<span class="zt"> Zoom</span>';$("#cvBody").classList.remove("zoom");$("#cvv").classList.add("on");document.body.style.overflow="hidden";cur.classList.remove("on")}
 function openCV(l){l=l==="en"?"en":"fr";cvLang=l;const W=595.276,H=841.89,LI="https://www.linkedin.com/in/yasmine-boumaiza-65b783282/",BE="https://www.behance.net/yasmineboumaiza",R={fr:[[48,80,103.3,91.2,LI,"LinkedIn"],[110.9,80,167.8,91.2,BE,"Behance"],[175.4,80,209.5,91.2,"#travaux","Portfolio"]],en:[[48,80,112.1,91.2,LI,"LinkedIn"],[119.7,80,185.3,91.2,BE,"Behance"],[192.9,80,227,91.2,"#travaux","Portfolio"]]}[l];
  const img=l==="fr"?"img/cv-1.jpg?v=4":"img/cv-en-1.jpg?v=4",pdf=l==="fr"?"cv.pdf?v=4":"cv-en.pdf?v=4";
  openViewer("CV — Yasmine Boumaiza",l==="fr"?"Graphic Designer | UI/UX Designer · FR":"Graphic Designer | UI/UX Designer · EN",[img],pdf);

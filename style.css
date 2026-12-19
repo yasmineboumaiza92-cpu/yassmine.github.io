@@ -1406,3 +1406,8 @@ a.job:hover .go{background:var(--accent);border-color:var(--accent);color:#fff;t
 .lb .stage::before,.lb .stage::after{display:none!important}
 /* Tunis Capitale : schéma du concept toujours sur fond blanc, aussi en mode nuit */
 .stage.keepwhite,[data-theme="dark"] .stage.keepwhite{background:#fff!important;border-color:#e7e5df}
+
+/* Tunis 2027 : logo principal en image nette (arabe sur une ligne + anglais) */
+.logos2.tnl .logo-tile.lockup{background:#fff!important}
+.logos2.tnl .logo-tile.lockup img{height:auto;width:min(88%,520px);margin:0}
+.logos2.tnl .logo-tile b{white-space:nowrap}
