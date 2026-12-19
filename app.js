@@ -912,7 +912,7 @@ function renderTN(p){
  <section class="ve-sec" id="ve-2"><div class="ve-phase reveal"><span class="n">02</span><h2>${tr("Le logo","The logo")}</h2></div>
   <div class="ve-block reveal"><h3><span>Concept</span>${tr("Arches + calligraphie","Arches + calligraphy")}</h3><div>
    <p class="ve-lead" style="margin-bottom:24px">${tr("Le logo réunit <em>les arches de la Grande Mosquée de Kairouan</em> et la calligraphie du mot <em>تونس</em> : un pont entre héritage arabo-islamique et ambition internationale.","The logo brings together <em>the arches of the Great Mosque of Kairouan</em> and the calligraphy of the word <em>تونس</em> (Tunis): a bridge between Arab-Islamic heritage and international ambition.")}</p>
-   ${gStage(TN_IMG+"concept-c.webp",{cap:tr("Les arches de Kairouan + le mot تونس = le logo","Kairouan arches + the word تونس = the logo"),showCap:false,cls:"white",zoom:false,style:"cursor:default"})}
+   ${gStage(TN_IMG+"concept-c.webp",{cap:tr("Les arches de Kairouan + le mot تونس = le logo","Kairouan arches + the word تونس = the logo"),showCap:false,cls:"white keepwhite",zoom:false,style:"cursor:default"})}
   </div></div>
   <div class="ve-block reveal"><h3><span>${tr("Logotype","Logotype")}</span>${tr("Sur fond clair & foncé","On light & dark")}</h3><div>
    <div class="logos2 tnl">

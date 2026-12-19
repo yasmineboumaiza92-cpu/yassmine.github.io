@@ -1400,3 +1400,9 @@ a.job:hover .go{background:var(--accent);border-color:var(--accent);color:#fff;t
  .cvv-lang{bottom:max(14px,env(safe-area-inset-bottom))}
  .cvv-lang button{height:36px!important;padding:0 16px!important;font-size:13px}
 }
+
+/* Visionneuse : fond noir léger au lieu du dégradé derrière les images ouvertes */
+.lb .stage:not(.scroll):not(.flipper){background:rgba(0,0,0,.12)!important;box-shadow:none!important}
+.lb .stage::before,.lb .stage::after{display:none!important}
+/* Tunis Capitale : schéma du concept toujours sur fond blanc, aussi en mode nuit */
+.stage.keepwhite,[data-theme="dark"] .stage.keepwhite{background:#fff!important;border-color:#e7e5df}
