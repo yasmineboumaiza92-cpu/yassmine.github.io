@@ -916,7 +916,7 @@ function renderTN(p){
   </div></div>
   <div class="ve-block reveal"><h3><span>${tr("Logotype","Logotype")}</span>${tr("Sur fond clair & foncé","On light & dark")}</h3><div>
    <div class="logos2 tnl">
-    <div class="logo-tile plain main zoomable lockup" data-z="${TN_IMG}logo-lockup-4k.png|${tr("Version principale","Main version")}"><img src="${TN_IMG}logo-lockup.png" alt="تونس عاصمة للسياحة العربية — Tunis, Arab Tourism Capital"><span class="tag">${tr("Version principale","Main version")}</span></div>
+    <div class="logo-tile plain main zoomable lockup" data-z="${TN_IMG}logo-lockup-4k.png?v=2|${tr("Version principale","Main version")}"><img src="${TN_IMG}logo-lockup.png?v=2" alt="تونس عاصمة للسياحة العربية — Tunis, Arab Tourism Capital"><span class="tag">${tr("Version principale","Main version")}</span></div>
     <div class="logo-tile plain neg" style="--nb:#001489"><img src="${TN_IMG}logo.png" alt="Logo"><b>تونس عاصمة للسياحة العربية</b><small>Tunis, Arab Tourism Capital</small><span class="tag">${tr("Version négative · fond Bleu Reflex","Reversed version · Reflex Blue")}</span></div>
    </div>
   </div></div>
