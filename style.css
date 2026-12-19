@@ -1411,3 +1411,5 @@ a.job:hover .go{background:var(--accent);border-color:var(--accent);color:#fff;t
 .logos2.tnl .logo-tile.lockup{background:#fff!important}
 .logos2.tnl .logo-tile.lockup img{height:auto;width:min(88%,520px);margin:0}
 .logos2.tnl .logo-tile b{white-space:nowrap}
+
+.cvv-body.nosave img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
